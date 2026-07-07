@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/*
+  Ember Design System — editorial-meets-utilitarian portfolio system.
+  Warm neutral canvas, Newsreader serif display voice, Instrument Sans UI,
+  JetBrains Mono wayfinding labels, single coral-red accent + moss status.
+  Tokens imported from the Ember Design System doc.
+*/
+
+@theme {
+  /* Neutrals */
+  --color-bg: #f7f5f1;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0ede7;
+  --color-line: #e7e3dc;
+  --color-line-strong: #e1dcd3;
+  --color-ink-400: #9c958a;
+  --color-ink-500: #8a8378;
+  --color-ink-600: #6b655d;
+  --color-ink-700: #3f3a34;
+  --color-ink-900: #1a1714;
+  --color-faint: #c4bdb2;
+
+  /* Accent & semantic */
+  --color-accent: #d6432a;
+  --color-accent-hover: #b7331d;
+  --color-accent-tint: #fbe9e4;
+  --color-live: #2f9e5f;
+  --color-live-tint: #e4f3ea;
+  --color-selection: #fbe0d8;
+
+  /* Type families (wired via next/font in layout.tsx) */
+  --font-newsreader: var(--font-nr), ui-serif, Georgia, "Times New Roman", serif;
+  --font-instrument: var(--font-is), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jb), ui-monospace, "JetBrains Mono", Menlo, monospace;
+
+  /* Spacing (base 4) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 16px;
+  --spacing-4: 24px;
+  --spacing-5: 40px;
+  --spacing-6: 64px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container-max: 1280px;
+  --container-content: 1100px;
+}
+
+:root {
+  --background: var(--color-bg);
+  --foreground: var(--color-ink-900);
+}
+
+html {
+  scroll-behavior: auto; /* Lenis owns smooth scroll */
+}
+
+body {
+  background: var(--background);
+  color: var(--color-ink-700);
+  font-family: var(--font-instrument);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Newsreader carries the display voice — weight 500, tight tracking */
+h1, h2, h3, .font-display {
+  font-family: var(--font-newsreader);
+  font-weight: 500;
+  color: var(--color-ink-900);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+::selection {
+  background: var(--color-selection);
+  color: var(--color-ink-900);
+}
+
+/* Lenis smooth-scroll integration */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hide the native cursor only when the custom cursor is active */
+body[data-custom-cursor="on"],
+body[data-custom-cursor="on"] * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
