@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "soft";
+type ButtonVariant = "primary" | "secondary" | "ghost";
 
 type Props = {
   variant?: ButtonVariant;
@@ -10,23 +10,19 @@ type Props = {
   arrow?: boolean;
   className?: string;
   onClick?: () => void;
-  "data-cursor"?: string;
   children: React.ReactNode;
 };
 
-// Ember buttons: coral pill (primary), white outline pill (secondary),
-// ghost text button, soft surface pill. Pills are 999px; no heavy shadows.
+// Quiet buttons: ink pill primary, hairline secondary, text ghost.
 const base =
-  "inline-flex items-center gap-2 font-semibold text-[14px] leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex items-center gap-1.5 text-[13px] font-medium leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg select-none";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "rounded-pill bg-accent text-white px-5 py-[11px] hover:bg-accent-hover",
+    "rounded-full bg-fg text-bg px-4 py-[9px] hover:opacity-85",
   secondary:
-    "rounded-pill bg-surface text-ink-900 border border-line-strong px-5 py-[11px] hover:border-ink-900",
-  ghost:
-    "rounded-sm text-ink-900 px-3 py-[11px] hover:bg-surface-2",
-  soft: "rounded-pill bg-bg text-ink-900 border border-line-strong px-4 py-2 text-[13px] hover:border-ink-900",
+    "rounded-full border border-line bg-bg text-fg px-4 py-[9px] hover:bg-wash",
+  ghost: "text-fg2 hover:text-fg underline-offset-4 hover:underline px-1 py-1",
 };
 
 export function Button({
@@ -38,7 +34,6 @@ export function Button({
   className,
   onClick,
   children,
-  ...rest
 }: Props) {
   const content = (
     <>
@@ -54,7 +49,6 @@ export function Button({
         href={href}
         onClick={onClick}
         className={classes}
-        data-cursor={rest["data-cursor"] ?? "button"}
         {...(download ? { download: "" } : {})}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
@@ -63,12 +57,7 @@ export function Button({
     );
   }
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={classes}
-      data-cursor={rest["data-cursor"] ?? "button"}
-    >
+    <button type="button" onClick={onClick} className={classes}>
       {content}
     </button>
   );

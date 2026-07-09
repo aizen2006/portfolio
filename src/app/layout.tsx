@@ -1,35 +1,35 @@
 import type { Metadata } from "next";
-import { Newsreader, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import { LenisProvider } from "@/lib/lenis";
-import { Cursor } from "@/components/os/Cursor";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { Nav } from "@/components/ui/Nav";
+import { Footer } from "@/components/ui/Footer";
 import { CommandPalette } from "@/components/os/CommandPalette";
 import { KonamiTerminal } from "@/components/os/KonamiTerminal";
+import { PixelFollower } from "@/components/os/PixelFollower/PixelFollower";
 
-// Ember's three voices.
-const newsreader = Newsreader({
-  variable: "--font-nr",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
 });
 
-const instrument = Instrument_Sans({
-  variable: "--font-is",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
 });
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jb",
+// The pixel voice — used only for the logo mark and page titles.
+const ps2p = Press_Start_2P({
+  variable: "--font-ps2p",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
   title: "Soubhik Halder — Full Stack AI Engineer",
   description:
-    "Full Stack & AI Engineer building scalable backend systems, AI agents, APIs, and modern web applications. Explore the work as a product, not a page.",
+    "Full Stack & AI Engineer building scalable backend systems, AI agents, APIs, and modern web applications.",
   openGraph: {
     title: "Soubhik Halder — Full Stack AI Engineer",
     description:
@@ -46,12 +46,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${instrument.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${ps2p.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="bg-bg text-ink-700 min-h-full">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="bg-bg text-fg2 min-h-full">
         <LenisProvider>
-          {children}
-          <Cursor />
+          <Nav />
+          <main className="mx-auto w-full max-w-[640px] px-5 pt-28 pb-20">
+            {children}
+          </main>
+          <Footer />
+          <PixelFollower />
           <CommandPalette />
           <KonamiTerminal />
         </LenisProvider>

@@ -1,34 +1,65 @@
-import { Container } from "@/components/ui/Container";
+import Link from "next/link";
+import { PixelIcon } from "@/components/ui/PixelIcon";
 import { profile } from "@/data/profile";
 
-/** Ember footer — editorial statement + mono meta row. */
+const NAVIGATE = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
+  { label: "Blog", href: "/blog" },
+  { label: "Resume", href: "/resume" },
+];
+
+/** Quiet two-column footer: Navigate + Connect + colophon. */
 export function Footer() {
   return (
     <footer className="border-line border-t">
-      <Container className="py-16 md:py-20">
-        <p className="text-ink-900 font-newsreader max-w-2xl text-[32px] leading-[1.1] font-medium tracking-[-0.02em] md:text-[44px]">
-          Software should disappear.{" "}
-          <span className="text-ink-400 italic">The experience shouldn&rsquo;t.</span>
-        </p>
-        <div className="border-line text-ink-400 mt-12 flex flex-col justify-between gap-6 border-t pt-6 font-mono text-[11px] tracking-[0.04em] sm:flex-row sm:items-center">
-          <span className="uppercase">Ember · Soubhik Halder</span>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            {profile.socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-ink-900 transition-colors"
-                data-cursor="button"
-              >
-                {s.label} ↗
-              </a>
-            ))}
+      <div className="mx-auto w-full max-w-[640px] px-5 py-10">
+        <div className="flex flex-wrap justify-between gap-8">
+          <div>
+            <p className="text-fg3 mb-3 font-mono text-[11px] tracking-wider uppercase">
+              Navigate
+            </p>
+            <ul className="space-y-1.5">
+              {NAVIGATE.map((n) => (
+                <li key={n.href}>
+                  <Link
+                    href={n.href}
+                    className="text-fg2 hover:text-fg text-[13px] transition-colors"
+                  >
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <span>© {new Date().getFullYear()}</span>
+          <div>
+            <p className="text-fg3 mb-3 font-mono text-[11px] tracking-wider uppercase">
+              Connect
+            </p>
+            <ul className="space-y-1.5">
+              {profile.socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-fg2 hover:text-fg text-[13px] transition-colors"
+                  >
+                    {s.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </Container>
+        <div className="border-line text-fg3 mt-10 flex items-center justify-between border-t pt-5 font-mono text-[11px]">
+          <span className="flex items-center gap-1.5">
+            <PixelIcon name="heart" size={10} color="var(--color-coral)" />
+            © {new Date().getFullYear()} {profile.name}
+          </span>
+          <span>↑↑↓↓←→←→BA</span>
+        </div>
+      </div>
     </footer>
   );
 }

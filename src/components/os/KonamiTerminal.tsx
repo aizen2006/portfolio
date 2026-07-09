@@ -33,6 +33,10 @@ export function KonamiTerminal() {
         pos++;
         if (pos === KONAMI.length) {
           pos = 0;
+          // Fresh session each time the code is entered (resets live in the
+          // event callback, not in an effect body).
+          setLines(BANNER);
+          setInput("");
           setOpen(true);
         }
       } else {
@@ -46,15 +50,12 @@ export function KonamiTerminal() {
   useEffect(() => {
     if (open) {
       document.body.style.overflow = "hidden";
-      setTimeout(() => inputRef.current?.focus(), 30);
-    } else {
-      document.body.style.overflow = "";
-      setLines(BANNER);
-      setInput("");
+      const t = setTimeout(() => inputRef.current?.focus(), 30);
+      return () => {
+        clearTimeout(t);
+        document.body.style.overflow = "";
+      };
     }
-    return () => {
-      document.body.style.overflow = "";
-    };
   }, [open]);
 
   useEffect(() => {

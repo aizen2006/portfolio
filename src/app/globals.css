@@ -1,61 +1,61 @@
 @import "tailwindcss";
 
 /*
-  Ember Design System — editorial-meets-utilitarian portfolio system.
-  Warm neutral canvas, Newsreader serif display voice, Instrument Sans UI,
-  JetBrains Mono wayfinding labels, single coral-red accent + moss status.
-  Tokens imported from the Ember Design System doc.
+  Minimal-pixel system (ramx.in-inspired): quiet, narrow, content-first.
+  White/near-black themes flip via the `.dark` class; pixel flavor survives
+  only in small doses — the Press Start 2P logo/h1s, the pixel avatar,
+  sprite icons, and the oneko companion.
 */
 
-@theme {
-  /* Neutrals */
-  --color-bg: #f7f5f1;
-  --color-surface: #ffffff;
-  --color-surface-2: #f0ede7;
-  --color-line: #e7e3dc;
-  --color-line-strong: #e1dcd3;
-  --color-ink-400: #9c958a;
-  --color-ink-500: #8a8378;
-  --color-ink-600: #6b655d;
-  --color-ink-700: #3f3a34;
-  --color-ink-900: #1a1714;
-  --color-faint: #c4bdb2;
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* Accent & semantic */
-  --color-accent: #d6432a;
-  --color-accent-hover: #b7331d;
-  --color-accent-tint: #fbe9e4;
-  --color-live: #2f9e5f;
-  --color-live-tint: #e4f3ea;
-  --color-selection: #fbe0d8;
+@theme inline {
+  /* semantic colors — resolved from the .dark-flippable custom properties */
+  --color-bg: var(--c-bg);
+  --color-wash: var(--c-wash);
+  --color-line: var(--c-line);
+  --color-fg: var(--c-fg);
+  --color-fg2: var(--c-fg2);
+  --color-fg3: var(--c-fg3);
+  --color-green: var(--c-green);
+  --color-green-tint: var(--c-green-tint);
+  --color-coral: #d8442e;
 
-  /* Type families (wired via next/font in layout.tsx) */
-  --font-newsreader: var(--font-nr), ui-serif, Georgia, "Times New Roman", serif;
-  --font-instrument: var(--font-is), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-jb), ui-monospace, "JetBrains Mono", Menlo, monospace;
-
-  /* Spacing (base 4) */
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --spacing-3: 16px;
-  --spacing-4: 24px;
-  --spacing-5: 40px;
-  --spacing-6: 64px;
-
-  /* Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-pill: 999px;
-
-  /* Layout */
-  --container-max: 1280px;
-  --container-content: 1100px;
+  /* type */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
+  --font-display: var(--font-ps2p), "Press Start 2P", monospace;
 }
 
 :root {
-  --background: var(--color-bg);
-  --foreground: var(--color-ink-900);
+  --c-bg: #ffffff;
+  --c-wash: #f5f5f4;
+  --c-line: #e5e5e5;
+  --c-fg: #171717;
+  --c-fg2: #525252;
+  --c-fg3: #a3a3a3;
+  --c-green: #16a34a;
+  --c-green-tint: #dcfce7;
+}
+
+.dark {
+  --c-bg: #0b0b0a;
+  --c-wash: #161615;
+  --c-line: #262626;
+  --c-fg: #ededed;
+  --c-fg2: #a3a3a3;
+  --c-fg3: #737373;
+  --c-green: #22c55e;
+  --c-green-tint: #122b1c;
+}
+
+/* pixel remnants used by the 404 terminal + sprites */
+@utility pixel-border {
+  border: 2px solid var(--c-fg);
+  box-shadow: 4px 4px 0 0 var(--c-fg);
+}
+@utility pixelated {
+  image-rendering: pixelated;
 }
 
 html {
@@ -63,34 +63,30 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--color-ink-700);
-  font-family: var(--font-instrument);
-  font-size: 16px;
-  line-height: 1.5;
+  background: var(--c-bg);
+  color: var(--c-fg2);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-/* Newsreader carries the display voice — weight 500, tight tracking */
-h1, h2, h3, .font-display {
-  font-family: var(--font-newsreader);
-  font-weight: 500;
-  color: var(--color-ink-900);
-  letter-spacing: -0.02em;
+  transition: background-color 0.2s ease;
 }
 
 a {
-  color: var(--color-accent);
-  text-decoration: none;
-}
-a:hover {
-  color: var(--color-accent-hover);
+  color: inherit;
 }
 
 ::selection {
-  background: var(--color-selection);
-  color: var(--color-ink-900);
+  background: color-mix(in srgb, var(--color-coral) 25%, transparent);
+  color: var(--c-fg);
+}
+
+@keyframes px-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.px-blink {
+  animation: px-blink 1s steps(1) infinite;
 }
 
 /* Lenis smooth-scroll integration */
@@ -99,12 +95,6 @@ a:hover {
 }
 .lenis.lenis-stopped {
   overflow: hidden;
-}
-
-/* Hide the native cursor only when the custom cursor is active */
-body[data-custom-cursor="on"],
-body[data-custom-cursor="on"] * {
-  cursor: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

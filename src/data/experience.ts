@@ -6,6 +6,7 @@ export type Commit = {
   role: string;
   type: string; // Freelance / Remote / etc.
   period: string;
+  location: string;
   status?: "working" | "shipped";
   summary: string;
   changes: string[];
@@ -16,9 +17,10 @@ export const commits: Commit[] = [
   {
     hash: "genexec",
     company: "GenExecutive",
-    role: "Frontend Developer",
+    role: "Full Stack Developer",
     type: "Freelance",
-    period: "May 2026 – Jun 2026",
+    period: "May 2026 – till date",
+    location: "India (Remote)",
     status: "shipped",
     summary: "Built and shipped genexecutive.in",
     changes: [
@@ -27,7 +29,7 @@ export const commits: Commit[] = [
       "Optimised performance, SEO and accessibility to a 95+ Lighthouse score",
       "Built a scalable, reusable codebase for faster feature work",
     ],
-    tech: ["Next.js", "React", "TailwindCSS", "SEO"],
+    tech: ["Next.js", "React", "TailwindCSS","GSAP"],
   },
   {
     hash: "skillopp",
@@ -35,6 +37,7 @@ export const commits: Commit[] = [
     role: "Full Stack Developer",
     type: "Remote",
     period: "Sep 2025 – Feb 2026",
+    location: "India (Remote)",
     status: "shipped",
     summary: "Shipped an AI-powered analytics dashboard",
     changes: [

@@ -1,17 +1,15 @@
 import { cn } from "@/lib/cn";
 
-/** Semantic section landmark with editorial vertical rhythm. */
+/** Semantic section landmark with quiet vertical rhythm. */
 export function Section({
   id,
   label,
   className,
-  wide,
   children,
 }: {
   id: string;
   label: string;
   className?: string;
-  wide?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -19,26 +17,43 @@ export function Section({
       id={id}
       aria-label={label}
       data-section={id}
-      className={cn("relative w-full scroll-mt-24 py-20 md:py-28", className)}
-      data-wide={wide ? "" : undefined}
+      className={cn("scroll-mt-24 py-8", className)}
     >
       {children}
     </section>
   );
 }
 
-/** Mono "Chapter NN — Label" wayfinding marker, per Ember. */
-export function SectionKicker({
-  index,
+/** Plain section heading, optionally with a trailing action (e.g. Show all). */
+export function SectionHeading({
   children,
+  action,
 }: {
-  index?: string;
   children: React.ReactNode;
+  action?: React.ReactNode;
 }) {
   return (
-    <p className="text-ink-400 mb-3 font-mono text-[11px] tracking-[0.2em] uppercase">
-      {index && <span className="text-accent">Chapter {index} · </span>}
-      {children}
-    </p>
+    <div className="mb-4 flex items-baseline justify-between">
+      <h2 className="text-fg text-[16px] font-semibold">{children}</h2>
+      {action}
+    </div>
+  );
+}
+
+/** Page title for /work, /blog, /resume — the pixel voice, kept small. */
+export function PageTitle({
+  title,
+  subtitle,
+}: {
+  title: string;
+  subtitle?: string;
+}) {
+  return (
+    <header className="mb-8">
+      <h1 className="text-fg font-display text-[15px] leading-[1.8] tracking-wide md:text-[17px]">
+        {title}
+      </h1>
+      {subtitle && <p className="text-fg2 mt-2 text-[14px]">{subtitle}</p>}
+    </header>
   );
 }

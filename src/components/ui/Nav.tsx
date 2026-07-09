@@ -1,31 +1,30 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { scrollToEl } from "@/lib/lenis";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { PixelIcon } from "@/components/ui/PixelIcon";
+import { ThemeToggle } from "@/components/os/ThemeToggle";
 import { cn } from "@/lib/cn";
 
 const LINKS = [
-  { label: "Home", target: "#top", section: "top" },
-  { label: "About", target: "#about", section: "about" },
-  { label: "Work", target: "#projects", section: "projects" },
-  { label: "AI", target: "#ai", section: "ai" },
-  { label: "Experience", target: "#experience", section: "experience" },
-  { label: "Writing", target: "#writing", section: "writing" },
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
+  { label: "Blog", href: "/blog" },
+  { label: "Resume", href: "/resume" },
 ];
 
-// Ember segmented nav pill. Hides on scroll-down, reveals on scroll-up;
-// active-section indicator tracks the viewport.
+// Quiet floating nav. Hides on scroll-down, returns on scroll-up.
 export function Nav() {
+  const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
-  const [active, setActive] = useState("top");
-  const [isMac, setIsMac] = useState(false);
+  const [isMac] = useState(
+    () =>
+      typeof navigator !== "undefined" &&
+      /Mac|iPhone|iPad/i.test(navigator.userAgent),
+  );
   const lastY = useRef(0);
 
-  useEffect(() => {
-    setIsMac(/Mac|iPhone|iPad/i.test(navigator.userAgent));
-  }, []);
-
-  // Scroll-direction hide/show.
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -37,32 +36,6 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Active-section tracking.
-  useEffect(() => {
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-section], #top"),
-    );
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const id = (e.target as HTMLElement).id || "top";
-            setActive(id);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((s) => obs.observe(s));
-    return () => obs.disconnect();
-  }, []);
-
-  const go = (target: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    const el = document.querySelector(target);
-    if (el) scrollToEl(el);
-  };
-
   const openPalette = () => {
     window.dispatchEvent(
       new KeyboardEvent("keydown", { key: "k", metaKey: isMac, ctrlKey: !isMac }),
@@ -73,46 +46,46 @@ export function Nav() {
     <nav
       aria-label="Primary"
       className={cn(
-        "fixed inset-x-0 top-5 z-50 flex justify-center px-4 transition-transform duration-300",
-        hidden && "-translate-y-[160%]",
+        "fixed inset-x-0 top-4 z-50 flex justify-center px-4 transition-transform duration-300",
+        hidden && "-translate-y-[150%]",
       )}
     >
-      <div className="border-line-strong bg-surface/70 flex items-center gap-1 rounded-pill border p-[5px] shadow-[0_2px_10px_rgba(26,23,20,0.06)] backdrop-blur-xl">
+      <div className="border-line bg-bg/80 flex items-center gap-0.5 rounded-lg border p-1 shadow-sm backdrop-blur-md">
+        <Link
+          href="/"
+          aria-label="Home"
+          className="text-coral px-2 py-1.5"
+        >
+          <PixelIcon name="gamepad" size={14} />
+        </Link>
         {LINKS.map((l) => {
-          const on = active === l.section;
+          const active =
+            l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
           return (
-            <a
-              key={l.target}
-              href={l.target}
-              onClick={go(l.target)}
-              aria-current={on ? "true" : undefined}
-              data-cursor="button"
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={active ? "page" : undefined}
               className={cn(
-                "rounded-pill px-3.5 py-1.5 text-[13px] font-medium transition-colors",
-                on ? "bg-ink-900 text-white" : "text-ink-600 hover:text-ink-900",
+                "rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors",
+                active
+                  ? "bg-wash text-fg"
+                  : "text-fg2 hover:text-fg hover:bg-wash/60",
               )}
             >
               {l.label}
-            </a>
+            </Link>
           );
         })}
         <button
           onClick={openPalette}
           aria-label="Open command palette"
-          data-cursor="button"
-          className="text-ink-400 border-line-strong ml-1 hidden items-center gap-1 rounded-md border px-2 py-1.5 font-mono text-[12px] sm:flex"
+          className="text-fg3 border-line bg-wash/50 ml-1 hidden items-center gap-1 rounded-md border px-2 py-1 font-mono text-[11px] sm:flex"
         >
-          <span>{isMac ? "⌘" : "Ctrl"}</span>
-          <span className="bg-surface-2 rounded px-1.5 py-0.5">K</span>
+          <span suppressHydrationWarning>{isMac ? "⌘" : "Ctrl"}</span>
+          <span className="bg-bg border-line rounded border px-1">K</span>
         </button>
-        <a
-          href="#contact"
-          onClick={go("#contact")}
-          data-cursor="button"
-          className="bg-accent hover:bg-accent-hover ml-1 rounded-pill px-4 py-1.5 text-[13px] font-semibold text-white transition-colors"
-        >
-          Get in touch
-        </a>
+        <ThemeToggle />
       </div>
     </nav>
   );
