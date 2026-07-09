@@ -52,9 +52,9 @@ export default function NotFound() {
         <div className="pixel-border overflow-hidden bg-[#0c1410]">
           {/* title bar */}
           <div className="border-ink-900 flex items-center gap-2 border-b-2 bg-[#16211a] px-3 py-2">
-            <span className="bg-accent h-2.5 w-2.5" />
-            <span className="bg-yellow h-2.5 w-2.5" />
-            <span className="bg-live h-2.5 w-2.5" />
+            <span className="h-2.5 w-2.5 bg-[#e0655f]" />
+            <span className="h-2.5 w-2.5 bg-[#e2b04b]" />
+            <span className="h-2.5 w-2.5 bg-[#5fae6b]" />
             <span className="ml-2 font-mono text-[15px] tracking-[0.08em] text-[#9bbc0f] uppercase">
               soubhik@portfolio — 404
             </span>
@@ -86,12 +86,12 @@ export default function NotFound() {
         </div>
 
         <div className="mt-6 flex items-center justify-between">
-          <p className="text-ink-600 font-mono text-[17px]">
+          <p className="text-fg2 font-mono text-[13px]">
             The page you&rsquo;re looking for despawned.
           </p>
           <Link
             href="/"
-            className="pixel-border-sm bg-accent hover:bg-accent-hover font-pixel px-4 py-2 text-[15px] font-semibold text-white transition-colors active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+            className="bg-fg text-bg rounded-full px-4 py-2 text-[13px] font-medium transition-opacity hover:opacity-85"
           >
             ◀ Respawn home
           </Link>

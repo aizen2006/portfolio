@@ -5,9 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { commands, type Command } from "@/data/commands";
 import { runCommand } from "@/lib/runCommand";
 import { useReducedMotion } from "@/lib/useReducedMotion";
-import { PixelIcon } from "@/components/ui/PixelIcon";
 
-// ⌘K palette: fuzzy filter, spring-animated active row, glass surface.
+// ⌘K palette: fuzzy filter, spring-animated active row, quiet glass surface.
 
 /** Subsequence fuzzy match. Higher = better; null = no match. */
 function fuzzyScore(query: string, text: string): number | null {
@@ -96,7 +95,7 @@ export function CommandPalette() {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[14vh]"
+          className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[16vh]"
           initial={reduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduced ? undefined : { opacity: 0 }}
@@ -105,20 +104,20 @@ export function CommandPalette() {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
-          <div className="bg-ink-900/40 absolute inset-0 backdrop-blur-[3px]" />
+          <div className="absolute inset-0 bg-black/25 backdrop-blur-[2px]" />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label="Command palette"
-            className="pixel-border bg-surface/75 relative w-full max-w-[560px] overflow-hidden backdrop-blur-xl backdrop-saturate-150"
-            initial={reduced ? false : { opacity: 0, y: -10, scale: 0.98 }}
+            className="border-line bg-bg/90 relative w-full max-w-[520px] overflow-hidden rounded-xl border shadow-xl backdrop-blur-xl"
+            initial={reduced ? false : { opacity: 0, y: -8, scale: 0.99 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduced ? undefined : { opacity: 0, y: -10, scale: 0.98 }}
+            exit={reduced ? undefined : { opacity: 0, y: -8, scale: 0.99 }}
             transition={{ type: "spring", stiffness: 500, damping: 38 }}
             onKeyDown={onKeyDown}
           >
-            <div className="border-ink-900 flex items-center gap-3 border-b-2 px-4 py-3">
-              <PixelIcon name="star" size={14} color="var(--color-accent)" />
+            <div className="border-line flex items-center gap-2.5 border-b px-4 py-3">
+              <span className="text-fg3 text-[14px]">⌕</span>
               <input
                 ref={inputRef}
                 value={query}
@@ -127,15 +126,15 @@ export function CommandPalette() {
                   setActive(0);
                 }}
                 placeholder="Type a command…"
-                className="text-ink-900 placeholder:text-ink-400 font-pixel w-full bg-transparent text-[16px] outline-none"
+                className="text-fg placeholder:text-fg3 w-full bg-transparent text-[14px] outline-none"
               />
-              <span className="text-ink-500 border-ink-900 bg-surface-2 border px-1.5 py-0.5 font-mono text-[14px]">
+              <span className="text-fg3 border-line bg-wash rounded border px-1.5 py-0.5 font-mono text-[10px]">
                 ESC
               </span>
             </div>
-            <ul className="max-h-[52vh] overflow-y-auto p-2">
+            <ul className="max-h-[50vh] overflow-y-auto p-1.5">
               {results.length === 0 && (
-                <li className="text-ink-500 px-3 py-6 text-center font-mono text-[17px]">
+                <li className="text-fg3 px-3 py-6 text-center font-mono text-[12px]">
                   &gt; no matching commands_
                 </li>
               )}
@@ -144,7 +143,7 @@ export function CommandPalette() {
                   {i === active && (
                     <motion.div
                       layoutId="palette-cursor"
-                      className="bg-yellow-tint border-ink-900 absolute inset-0 border"
+                      className="bg-wash absolute inset-0 rounded-md"
                       transition={
                         reduced
                           ? { duration: 0 }
@@ -155,23 +154,17 @@ export function CommandPalette() {
                   <button
                     onMouseEnter={() => setActive(i)}
                     onClick={() => choose(c)}
-                    className="relative flex w-full items-center gap-3 px-3 py-2.5 text-left"
+                    className="relative flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left"
                   >
                     <span
                       aria-hidden
-                      className={
-                        i === active ? "text-accent" : "text-transparent"
-                      }
+                      className={i === active ? "text-coral" : "text-transparent"}
                     >
                       ▸
                     </span>
-                    <span className="text-ink-900 font-pixel text-[15px] font-semibold">
-                      {c.label}
-                    </span>
-                    <span className="text-ink-500 truncate font-mono text-[15px]">
-                      {c.hint}
-                    </span>
-                    <span className="text-ink-400 ml-auto font-mono text-[13px] uppercase">
+                    <span className="text-fg text-[13px] font-medium">{c.label}</span>
+                    <span className="text-fg3 truncate text-[12px]">{c.hint}</span>
+                    <span className="text-fg3 ml-auto font-mono text-[10px] tracking-wider uppercase">
                       {c.group}
                     </span>
                   </button>

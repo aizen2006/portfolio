@@ -332,12 +332,17 @@ export class CharacterController {
     const dh = r.h * scale;
     const { x, y } = this.physics.pos;
 
+    // ink flips with the theme so dust/shadow stay visible in dark mode
+    const ink = document.documentElement.classList.contains("dark")
+      ? "#d4d4d4"
+      : "#23201a";
+
     // particles: dust motes + pixel hearts
     for (const p of this.particles) {
       const fade = 1 - p.age / p.life;
       if (p.kind === "dust") {
         ctx.globalAlpha = 0.2 * fade;
-        ctx.fillStyle = "#23201a";
+        ctx.fillStyle = ink;
         ctx.fillRect(Math.round(p.x), Math.round(p.y), 2, 2);
       } else {
         ctx.globalAlpha = Math.min(1, fade * 1.4);
@@ -355,7 +360,7 @@ export class CharacterController {
 
     // shadow
     ctx.globalAlpha = 0.12;
-    ctx.fillStyle = "#23201a";
+    ctx.fillStyle = ink;
     ctx.beginPath();
     ctx.ellipse(x, y + 1, dw * 0.3, 3, 0, 0, Math.PI * 2);
     ctx.fill();
