@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { profile } from "@/data/profile";
 
 export const metadata: Metadata = {
-  title: "Resume — Soubhik Halder",
+  title: "Resume",
   description: "View and download my professional resume.",
 };
 

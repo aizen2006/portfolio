@@ -8,6 +8,7 @@ import { Footer } from "@/components/ui/Footer";
 import { CommandPalette } from "@/components/os/CommandPalette";
 import { KonamiTerminal } from "@/components/os/KonamiTerminal";
 import { PixelFollower } from "@/components/os/PixelFollower/PixelFollower";
+import { SITE_URL } from "@/lib/site";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -27,7 +28,11 @@ const ps2p = Press_Start_2P({
 });
 
 export const metadata: Metadata = {
-  title: "Soubhik Halder — Full Stack AI Engineer",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Soubhik Halder — Full Stack AI Engineer",
+    template: "%s — Soubhik Halder",
+  },
   description:
     "Full Stack & AI Engineer building scalable backend systems, AI agents, APIs, and modern web applications.",
   openGraph: {
@@ -35,6 +40,7 @@ export const metadata: Metadata = {
     description:
       "Scalable backend systems, AI agents, APIs and modern web applications — production-ready software with practical user value.",
     type: "website",
+    url: "/",
   },
 };
 

@@ -5,7 +5,7 @@ import { TagRow } from "@/components/ui/Tag";
 import { commits } from "@/data/experience";
 
 export const metadata: Metadata = {
-  title: "Work — Soubhik Halder",
+  title: "Work",
   description: "Work experience across companies and roles.",
 };
 

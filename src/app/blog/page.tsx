@@ -3,7 +3,7 @@ import { PageTitle } from "@/components/ui/Section";
 import { BlogFilter } from "@/components/site/BlogFilter";
 
 export const metadata: Metadata = {
-  title: "Blog — Soubhik Halder",
+  title: "Blog",
   description: "Thoughts, tutorials, and insights on engineering and AI.",
 };
 
