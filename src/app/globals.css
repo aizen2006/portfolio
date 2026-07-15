@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /*
   Minimal-pixel system (ramx.in-inspired): quiet, narrow, content-first.
@@ -95,6 +96,43 @@ a {
 }
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+/* Theme the rendered Markdown (blog post bodies) to our own tokens instead
+   of the typography plugin's default grays. */
+.prose {
+  --tw-prose-body: var(--c-fg2);
+  --tw-prose-headings: var(--c-fg);
+  --tw-prose-bold: var(--c-fg);
+  --tw-prose-links: var(--color-coral);
+  --tw-prose-bullets: var(--c-fg3);
+  --tw-prose-hr: var(--c-line);
+  --tw-prose-quotes: var(--c-fg2);
+  --tw-prose-quote-borders: var(--c-line);
+  --tw-prose-code: var(--c-fg);
+  --tw-prose-pre-bg: var(--c-wash);
+  --tw-prose-pre-code: var(--c-fg2);
+  --tw-prose-invert-body: var(--c-fg2);
+  --tw-prose-invert-headings: var(--c-fg);
+  --tw-prose-invert-bold: var(--c-fg);
+  --tw-prose-invert-links: var(--color-coral);
+  --tw-prose-invert-bullets: var(--c-fg3);
+  --tw-prose-invert-hr: var(--c-line);
+  --tw-prose-invert-quotes: var(--c-fg2);
+  --tw-prose-invert-quote-borders: var(--c-line);
+  --tw-prose-invert-code: var(--c-fg);
+  --tw-prose-invert-pre-bg: var(--c-wash);
+  --tw-prose-invert-pre-code: var(--c-fg2);
+}
+
+/* Contribution graph: allow horizontal scroll on narrow viewports without
+   showing a visible scrollbar track/thumb. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

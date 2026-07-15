@@ -4,22 +4,22 @@ import { CopyEmail } from "@/components/site/CopyEmail";
 import { profile } from "@/data/profile";
 
 /**
- * ramx-style compact identity block: circular pixel avatar, name, role +
+ * Compact identity block: rounded-square pixel avatar, name, role +
  * copy-email, one-liner, availability, social icon row.
  */
 export function ProfileHeader() {
   return (
-    <header id="top" className="pt-2 pb-8">
+    <header id="top" className="pt-5 pb-8">
       <div className="flex items-center gap-4">
-        {/* circular crop of the pixel portrait, zoomed to the face */}
+        {/* rounded-square crop of the pixel portrait, zoomed to the face */}
         <div
           role="img"
           aria-label={`Pixel-art portrait of ${profile.name}`}
-          className="border-line pixelated h-20 w-20 shrink-0 rounded-full border"
+          className="border-line pixelated h-20 w-20 shrink-0 rounded-2xl border-2"
           style={{
             backgroundImage: "url(/Soubhik-pixels.png)",
-            backgroundSize: "320% auto",
-            backgroundPosition: "44% 26%",
+            backgroundSize: "260% auto",
+            backgroundPosition: "44% 30%",
             imageRendering: "pixelated",
           }}
         />

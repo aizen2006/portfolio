@@ -4,14 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PixelIcon } from "@/components/ui/PixelIcon";
+import { NavMore } from "@/components/ui/NavMore";
 import { ThemeToggle } from "@/components/os/ThemeToggle";
 import { cn } from "@/lib/cn";
 
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
-  { label: "Blog", href: "/blog" },
-  { label: "Resume", href: "/resume" },
 ];
 
 // Quiet floating nav. Hides on scroll-down, returns on scroll-up.
@@ -77,6 +76,7 @@ export function Nav() {
             </Link>
           );
         })}
+        <NavMore />
         <button
           onClick={openPalette}
           aria-label="Open command palette"

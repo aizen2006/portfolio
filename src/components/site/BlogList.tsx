@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { posts, type Post } from "@/data/writing";
+import type { Post } from "@/lib/blog";
 
 function Row({ post }: { post: Post }) {
   return (
@@ -21,7 +21,7 @@ function Row({ post }: { post: Post }) {
 }
 
 /** ramx-style blog rows. `limit` for the homepage teaser. */
-export function BlogList({ limit }: { limit?: number }) {
+export function BlogList({ posts, limit }: { posts: Post[]; limit?: number }) {
   const shown = limit ? posts.slice(0, limit) : posts;
   return (
     <>

@@ -132,7 +132,7 @@ export function CommandPalette() {
                 ESC
               </span>
             </div>
-            <ul className="max-h-[50vh] overflow-y-auto p-1.5">
+            <ul className="max-h-[50vh] overflow-y-auto p-1.5" data-lenis-prevent>
               {results.length === 0 && (
                 <li className="text-fg3 px-3 py-6 text-center font-mono text-[12px]">
                   &gt; no matching commands_

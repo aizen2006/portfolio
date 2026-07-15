@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { posts } from "@/data/writing";
+import type { Post } from "@/lib/blog";
 import { cn } from "@/lib/cn";
 
 /** ramx-style blog index: category chips with counts + filtered rows. */
-export function BlogFilter() {
+export function BlogFilter({ posts }: { posts: Post[] }) {
   const [active, setActive] = useState("All");
 
   const categories = useMemo(() => {
@@ -17,7 +17,7 @@ export function BlogFilter() {
         .sort((a, b) => b[1] - a[1])
         .map(([name, count]) => ({ name, count })),
     ];
-  }, []);
+  }, [posts]);
 
   const shown = active === "All" ? posts : posts.filter((p) => p.category === active);
 
