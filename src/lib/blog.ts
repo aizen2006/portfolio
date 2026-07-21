@@ -24,6 +24,7 @@ export type Post = {
   description: string;
   category: string;
   date: string; // formatted for display, e.g. "May 28, 2026"
+  isoDate: string; // raw frontmatter date, for <time datetime> and metadata
   readingTime: string;
   href: string;
 };
@@ -43,6 +44,35 @@ function formatDate(iso: string): string {
     year: "numeric",
     timeZone: "UTC",
   });
+}
+
+/** GitHub-style heading slug, so in-post "Table of Contents" links resolve. */
+function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+/**
+ * remark-html emits bare <h2>…<h6> with no ids. Adding them lets long posts
+ * carry a working table of contents and lets search engines deep-link a
+ * single section. Duplicate headings get a -1, -2 … suffix.
+ */
+function addHeadingIds(html: string): string {
+  const seen = new Map<string, number>();
+  return html.replace(
+    /<h([2-6])>([\s\S]*?)<\/h\1>/g,
+    (_match, level: string, inner: string) => {
+      const base = slugifyHeading(inner.replace(/<[^>]+>/g, ""));
+      if (!base) return _match;
+      const count = seen.get(base) ?? 0;
+      seen.set(base, count + 1);
+      const id = count === 0 ? base : `${base}-${count}`;
+      return `<h${level} id="${id}">${inner}</h${level}>`;
+    },
+  );
 }
 
 function readSlugs(): string[] {
@@ -74,6 +104,7 @@ export function getAllPosts(): Post[] {
         description: data.description,
         category: data.category,
         date: formatDate(data.date),
+        isoDate: data.date,
         readingTime: data.readingTime,
         href: `/blog/${slug}`,
       };
@@ -103,9 +134,10 @@ export async function getPostBySlug(
       description: data.description,
       category: data.category,
       date: formatDate(data.date),
+      isoDate: data.date,
       readingTime: data.readingTime,
       href: `/blog/${slug}`,
     },
-    contentHtml: processed.toString(),
+    contentHtml: addHeadingIds(processed.toString()),
   };
 }
