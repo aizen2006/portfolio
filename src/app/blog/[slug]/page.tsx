@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllSlugs, getPostBySlug } from "@/lib/blog";
+import { getAllPosts, getAllSlugs, getPostBySlug } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 
 const AUTHOR = "Soubhik Halder";
@@ -52,6 +52,15 @@ export default async function BlogPostPage({
   if (!data) notFound();
   const { post, contentHtml } = data;
 
+  // "Continue reading" — surface up to two more posts, preferring the same
+  // category, then filling with the next most recent so the block is never
+  // half-empty on a small blog.
+  const others = getAllPosts().filter((p) => p.slug !== slug);
+  const related = [
+    ...others.filter((p) => p.category === post.category),
+    ...others.filter((p) => p.category !== post.category),
+  ].slice(0, 2);
+
   // BlogPosting structured data — lets search engines attach the author,
   // publish date and headline to the result rather than guessing them.
   const jsonLd = {
@@ -93,6 +102,39 @@ export default async function BlogPostPage({
         className="prose prose-sm dark:prose-invert max-w-none"
         dangerouslySetInnerHTML={{ __html: contentHtml }}
       />
+
+      {related.length > 0 && (
+        <nav
+          aria-label="Continue reading"
+          className="border-line mt-12 border-t pt-6"
+        >
+          <h2 className="text-fg3 mb-2 font-mono text-[11px] tracking-wider uppercase">
+            Continue reading
+          </h2>
+          <ul>
+            {related.map((p) => (
+              <li key={p.slug} className="border-line border-b last:border-b-0">
+                <Link href={p.href} className="group block py-4">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <span className="text-fg group-hover:text-coral text-[14px] font-semibold transition-colors">
+                      {p.title}
+                    </span>
+                    <span className="text-fg3 shrink-0 font-mono text-[11px]">
+                      {p.date}
+                    </span>
+                  </div>
+                  <p className="text-fg2 mt-1 text-[13px] leading-relaxed">
+                    {p.description}
+                  </p>
+                  <span className="text-fg3 mt-1.5 inline-block font-mono text-[11px]">
+                    {p.category} · {p.readingTime}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </article>
   );
 }

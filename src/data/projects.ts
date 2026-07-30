@@ -28,40 +28,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "marketsage",
-    name: "MarketSage",
-    tagline: "A multi-agent finance assistant for a new generation.",
-    status: "live",
-    role: "Full stack + AI",
-    problem:
-      "Retail investors drown in scattered data and slow, shallow research. They need finance answers that are fast, deep, and actually grounded in real market data.",
-    solution:
-      "Multi-agent financial research system — quick analysis, deep research memos, and streaming chat. Built with ElysiaJS, Next.js, OpenAI Agents SDK, Qdrant, and PostgreSQL.",
-    challenges: [
-      "Orchestrated multiple agents with clear hand-offs so quick and deep research don't collide.",
-      "Grounded every answer in real finance data by exposing APIs as callable tools.",
-      "Streamed long-running agent output token-by-token for a responsive chat feel.",
-    ],
-    results: [
-      "Quick analysis, deep research, memos, and streaming chat in one system.",
-      "Answers backed by real market data instead of model guesses.",
-    ],
-    stack: ["Elysia.js", "Next.js", "OpenAI Agents SDK", "Qdrant", "PostgreSQL"],
-    tags: ["ai", "backend", "full-stack", "agents"],
-    arch: [
-      { id: "user", label: "User", kind: "edge" },
-      { id: "api", label: "Elysia API", kind: "core" },
-      { id: "orchestrator", label: "Agent Orchestrator", kind: "ai" },
-      { id: "tools", label: "Finance API Tools", kind: "ai" },
-      { id: "vector", label: "Qdrant", kind: "data" },
-      { id: "db", label: "PostgreSQL", kind: "data" },
-      { id: "stream", label: "Streaming Chat", kind: "edge" },
-    ],
-    links: [
-      { label: "GitHub", href: "https://github.com/aizen2006/MarketSage" },
-    ],
-  },
-  {
     slug: "bunplexity",
     name: "Bunplexity",
     tagline: "An open-source AI search engine inspired by Perplexity.",
@@ -97,62 +63,33 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "mailformee",
-    name: "Mailformee",
-    tagline: "An email assistant that lives in your browser.",
-    status: "live",
-    role: "Full stack + AI",
-    problem:
-      "Writing replies, follow-ups, and cold emails eats hours — and generic AI drafts don't sound like you.",
-    solution:
-      "A personalized email-writing AI agent that helps you write good emails, remembers your writing taste, and drafts replies, follow-ups, and cold emails directly through Gmail (Gmail OAuth 2.0) in one click.",
-    challenges: [
-      "Captured and applied each user's writing style so drafts sound authentically theirs.",
-      "Built the whole flow as a browser-native extension with Plasmo for one-click send.",
-      "Ran agentic drafting against Gmail context via OAuth 2.0 without leaving the inbox.",
-    ],
-    results: [
-      "Reduced email drafting to a single click with style-matched output.",
-      "Fully automated reply, follow-up, and cold-email workflows in Gmail.",
-    ],
-    stack: ["Plasmo", "React", "Elysia.js", "AI Agent SDK", "Gmail OAuth 2.0"],
-    tags: ["ai", "automation", "full-stack"],
-    arch: [
-      { id: "gmail", label: "Gmail", kind: "edge" },
-      { id: "ext", label: "Extension", kind: "core" },
-      { id: "style", label: "Style Model", kind: "ai" },
-      { id: "agent", label: "Drafting Agent", kind: "ai" },
-      { id: "send", label: "One-click Send", kind: "edge" },
-    ],
-    links: [
-      { label: "GitHub", href: "https://github.com/aizen2006/mailformee" },
-    ],
-  },
-  {
     slug: "atlas",
     name: "Atlas",
-    tagline: "An AI executive assistant and agentic operating system.",
+    tagline: "A local-first multi-agent AI assistant.",
     status: "working",
     role: "Full stack + AI",
     problem:
-      "Founders and operators drown in research, task tracking, and repetitive business operations that don't need a human in the loop for every step.",
+      "Cloud AI assistants forget everything between sessions and ship your data off to someone else's servers. People want an assistant that remembers, runs on their own machine, and can actually get things done.",
     solution:
-      "Atlas is an AI executive assistant and agentic operating system that automates research, tasks, and business operations.",
+      "A local-first multi-agent AI platform with persistent memory, tool calling, and autonomous task execution — built on a modular TypeScript, Bun, SQLite, and OpenAI Agents SDK architecture for scalable agent workflows.",
     challenges: [
-      "Designed an agentic OS layer that plans and delegates across multiple tool-calling agents.",
-      "Built durable task tracking so long-running research and ops survive restarts.",
+      "Engineered a modular multi-agent architecture on Bun + SQLite so workflows scale without a cloud backend.",
+      "Implemented long-term memory and semantic search so the assistant stays context-aware across sessions.",
+      "Built extensible tooling and tool calling so agents can execute tasks autonomously.",
     ],
     results: [
-      "Automates research, tasks, and business operations end to end.",
+      "Persistent, context-aware assistance that runs local-first with your data on your machine.",
+      "Autonomous task execution across a set of extensible, tool-calling agents.",
     ],
-    stack: ["TypeScript", "Next.js", "AI Agents", "Automation"],
+    stack: ["TypeScript", "Bun", "SQLite", "OpenAI Agents SDK"],
     tags: ["ai", "automation", "full-stack", "agents"],
     arch: [
-      { id: "user", label: "Operator", kind: "edge" },
-      { id: "atlas", label: "Atlas OS", kind: "core" },
-      { id: "agents", label: "Task Agents", kind: "ai" },
-      { id: "tools", label: "Business Tools", kind: "ai" },
-      { id: "store", label: "Task Store", kind: "data" },
+      { id: "user", label: "User", kind: "edge" },
+      { id: "atlas", label: "Atlas Core", kind: "core" },
+      { id: "agents", label: "Multi-Agent Layer", kind: "ai" },
+      { id: "tools", label: "Tool Calling", kind: "ai" },
+      { id: "memory", label: "Memory + Semantic Search", kind: "data" },
+      { id: "store", label: "SQLite", kind: "data" },
     ],
     links: [{ label: "GitHub", href: "https://github.com/aizen2006/Atlas" }],
   },
@@ -186,5 +123,71 @@ export const projects: Project[] = [
       { id: "providers", label: "LLM Providers", kind: "ai" },
     ],
     links: [{ label: "GitHub", href: "https://github.com/aizen2006/OpenRouter" }],
+  },
+  {
+    slug: "marketsage",
+    name: "MarketSage",
+    tagline: "A multi-agent finance assistant for a new generation.",
+    status: "live",
+    role: "Full stack + AI",
+    problem:
+      "Retail investors drown in scattered data and slow, shallow research. They need finance answers that are fast, deep, and actually grounded in real market data.",
+    solution:
+      "Multi-agent financial research system — quick analysis, deep research memos, and streaming chat. Built with ElysiaJS, Next.js, OpenAI Agents SDK, Qdrant, and PostgreSQL.",
+    challenges: [
+      "Orchestrated multiple agents with clear hand-offs so quick and deep research don't collide.",
+      "Grounded every answer in real finance data by exposing APIs as callable tools.",
+      "Streamed long-running agent output token-by-token for a responsive chat feel.",
+    ],
+    results: [
+      "Quick analysis, deep research, memos, and streaming chat in one system.",
+      "Answers backed by real market data instead of model guesses.",
+    ],
+    stack: ["Elysia.js", "Next.js", "OpenAI Agents SDK", "Qdrant", "PostgreSQL"],
+    tags: ["ai", "backend", "full-stack", "agents"],
+    arch: [
+      { id: "user", label: "User", kind: "edge" },
+      { id: "api", label: "Elysia API", kind: "core" },
+      { id: "orchestrator", label: "Agent Orchestrator", kind: "ai" },
+      { id: "tools", label: "Finance API Tools", kind: "ai" },
+      { id: "vector", label: "Qdrant", kind: "data" },
+      { id: "db", label: "PostgreSQL", kind: "data" },
+      { id: "stream", label: "Streaming Chat", kind: "edge" },
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/aizen2006/MarketSage" },
+    ],
+  },
+  {
+    slug: "mailformee",
+    name: "Mailformee",
+    tagline: "An email assistant that lives in your browser.",
+    status: "live",
+    role: "Full stack + AI",
+    problem:
+      "Writing replies, follow-ups, and cold emails eats hours — and generic AI drafts don't sound like you.",
+    solution:
+      "A personalized email-writing AI agent that helps you write good emails, remembers your writing taste, and drafts replies, follow-ups, and cold emails directly through Gmail (Gmail OAuth 2.0) in one click.",
+    challenges: [
+      "Captured and applied each user's writing style so drafts sound authentically theirs.",
+      "Built the whole flow as a browser-native extension with Plasmo for one-click send.",
+      "Ran agentic drafting against Gmail context via OAuth 2.0 without leaving the inbox.",
+    ],
+    results: [
+      "Reduced email drafting to a single click with style-matched output.",
+      "Fully automated reply, follow-up, and cold-email workflows in Gmail.",
+    ],
+    stack: ["Plasmo", "React", "Elysia.js", "AI Agent SDK", "Gmail OAuth 2.0"],
+    tags: ["ai", "automation", "full-stack"],
+    arch: [
+      { id: "gmail", label: "Gmail", kind: "edge" },
+      { id: "ext", label: "Extension", kind: "core" },
+      { id: "style", label: "Style Model", kind: "ai" },
+      { id: "agent", label: "Drafting Agent", kind: "ai" },
+      { id: "send", label: "One-click Send", kind: "edge" },
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/aizen2006/mailformee" },
+    ],
   },
 ];

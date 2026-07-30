@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/Badge";
 import { SocialLinks } from "@/components/site/SocialLinks";
 import { CopyEmail } from "@/components/site/CopyEmail";
+import { SwapAvatar } from "@/components/site/SwapAvatar";
 import { profile } from "@/data/profile";
 
 /**
@@ -11,18 +12,8 @@ export function ProfileHeader() {
   return (
     <header id="top" className="pt-5 pb-8">
       <div className="flex items-center gap-4">
-        {/* rounded-square crop of the pixel portrait, zoomed to the face */}
-        <div
-          role="img"
-          aria-label={`Pixel-art portrait of ${profile.name}`}
-          className="border-line pixelated h-20 w-20 shrink-0 rounded-2xl border-2"
-          style={{
-            backgroundImage: "url(/Soubhik-pixels.png)",
-            backgroundSize: "260% auto",
-            backgroundPosition: "44% 30%",
-            imageRendering: "pixelated",
-          }}
-        />
+        {/* tap the yin-yang token to swap between pixel and real portrait */}
+        <SwapAvatar name={profile.name} />
         <div className="min-w-0">
           <h1 className="text-fg text-[22px] leading-tight font-semibold tracking-tight">
             {profile.name}
@@ -39,8 +30,7 @@ export function ProfileHeader() {
       </div>
 
       <p className="text-fg2 mt-5 text-[14px] leading-relaxed">
-        Building production-grade software across full-stack, AI agents,
-        automation and cloud — systems first, screens second.
+        I build systems, not just software.
       </p>
 
       <div className="mt-3 -ml-2">

@@ -12,7 +12,7 @@ export function ThemeToggle() {
     <button
       type="button"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      onClick={() => setDark(toggleTheme())}
+      onClick={(e) => setDark(toggleTheme({ x: e.clientX, y: e.clientY }))}
       className="text-fg2 hover:text-fg hover:bg-wash rounded-md p-1.5 transition-colors"
       suppressHydrationWarning
     >

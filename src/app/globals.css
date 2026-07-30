@@ -135,6 +135,22 @@ a {
   display: none;
 }
 
+/* Theme swap "flowing colour" reveal (View Transitions API). Kill the default
+   cross-fade so the new theme sits as one solid layer on top of the old and is
+   clipped open by the expanding circle animated in theme.ts. Browsers without
+   the API just flip instantly. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+::view-transition-old(root) {
+  z-index: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

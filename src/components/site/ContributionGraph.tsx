@@ -26,7 +26,7 @@ async function fetchContributions(): Promise<{ days: Day[]; total: string } | nu
       `https://github.com/users/${profile.githubUser}/contributions`,
       {
         headers: { "User-Agent": "Mozilla/5.0 (compatible; PortfolioBot/1.0)" },
-        next: { revalidate: 21600 }, // 6h
+        cache: "no-store", // re-scrape on every request so the graph is always current
       },
     );
     if (!res.ok) return null;
